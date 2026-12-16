@@ -1,0 +1,17 @@
+[
+ {
+  "name": "IWatchUntill",
+  "tiers": {
+   "sword": "HT4",
+   "axe": "LT5",
+   "uhc": "HT4",
+   "dia_smp": "LT5",
+   "dia_pot": "LT4",
+   "mace": "LT5",
+   "crystal": "HT5",
+   "cart": "LT4"
+  },
+  "region": "NA",
+  "skin": "img/skins/iwatchuntill.png?v=1797379660443"
+ }
+]
