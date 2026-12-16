@@ -3,90 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){function f(){try{var w=innerWidth,s=screen.width,z="",d=document.documentElement.style;if(matchMedia("(pointer:coarse)").matches&&w<340&&s/w>=1.2)z=(w/s).toFixed(3);d.zoom=z;d.width=z?s+"px":"";d.overflowX=z?"hidden":""}catch(e){}}f();addEventListener("resize",f)})()</script>
 <meta name="robots" content="noindex">
 <title>NYX HQ Admin</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0910;--p1:#13111b;--p2:#1a1724;--p3:#221e2e;--ln:#2a2536;--ink:#f3f0f8;--mut:#9d95ad;--acc:#8b5cf6;--acc2:#c084fc;--bad:#ff6b7a;--ok:#5ee29a}
+h1,h2,h3,p,b,strong,small,span{overflow-wrap:break-word}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;padding:0 0 80px}
-h1,h2,h3{margin:0;line-height:1.15;font-family:system-ui,-apple-system,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;padding:0 0 90px}
+h1,h2,h3{margin:0;line-height:1.15}
 [hidden]{display:none!important}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:5;background:rgba(10,9,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
-header h1{font-size:20px;font-weight:800;flex:1}header h1 span{color:var(--acc2)}
-a.lnk,button.lnk{color:var(--mut);font:600 15px inherit;font-family:inherit;text-decoration:none;background:none;border:0;padding:10px 6px;cursor:pointer;min-height:44px}
-.card{background:var(--p1);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-top:16px}
-.card h2{font-size:20px;margin-bottom:6px}.card p{color:var(--mut);margin:0 0 12px}
-label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px;color:var(--mut)}
+a{color:var(--acc2)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,9,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .wrap{display:flex;align-items:center;gap:8px;min-height:58px}
+header h1{font-size:19px;font-weight:800;flex:1}header h1 span{color:var(--acc2)}
+.lnk{color:var(--mut);font:600 15px/1 inherit;font-family:inherit;text-decoration:none;background:none;border:0;padding:12px 6px;cursor:pointer}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-top:14px}
+.card h2{font-size:21px;margin-bottom:6px}.card>p{color:var(--mut);margin:0 0 12px}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--mut)}
 input,select,textarea{width:100%;background:var(--p2);border:1px solid var(--ln);border-radius:12px;color:var(--ink);font:16px inherit;font-family:inherit;padding:0 12px;min-height:48px}
 textarea{padding:12px;min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;background:linear-gradient(180deg,#9d74ff,#7c4ce8);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;background:linear-gradient(180deg,#9d74ff,#7c4ce8);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer;text-decoration:none}
 .btn.alt{background:var(--p2);border-color:var(--ln);color:var(--ink)}
 .btn.red{background:transparent;border-color:#5a2a33;color:var(--bad)}
 .btn:disabled{opacity:.5}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1}
-.top{display:flex;gap:10px;margin-top:16px}.top input{flex:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:5px;margin-top:14px}
+.tabs button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mut);font:700 15px inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{background:var(--p3);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.stats b{display:block;font-size:24px;font-weight:800}.stats small{color:var(--mut);font-size:13px}
 .list{display:grid;gap:8px;margin-top:12px}
-.pl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer;min-height:60px}
+.pl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer;min-height:62px}
 .pl b{display:block;font-size:17px;overflow-wrap:anywhere}.pl small{color:var(--mut)}
-.pl .gr{flex:1}
+.pl .gr{flex:1}.pl .arr{color:var(--mut);font-size:20px}
 .head{width:40px;height:40px;border-radius:9px;background:var(--p3);flex:none;position:relative;overflow:hidden}
 .head i{position:absolute;inset:0;background-repeat:no-repeat;image-rendering:pixelated;background-size:320px 320px}
-.chip{font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--p3);color:var(--mut)}
+.grp{margin-top:16px;font-weight:800;font-size:15px;color:var(--acc2)}
 .kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.kits label{margin:0;display:flex;flex-direction:column;gap:4px;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:8px 10px;color:var(--ink);font-size:14px}
+.kits label{display:flex;flex-direction:column;gap:4px;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px}
 .kits select{min-height:40px;background:var(--p3)}
 .kits label.on{border-color:var(--acc)}
-@media(max-width:380px){.kits{grid-template-columns:1fr}}
 .skinrow{display:flex;align-items:center;gap:12px}.skinrow .head{width:56px;height:56px}
 .skinrow .head i{background-size:448px 448px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--p3);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;font-weight:600;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--p3);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;font-weight:600;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.bad{border-color:#5a2a33;color:var(--bad)}.toast.ok{border-color:#245a3c;color:var(--ok)}
 .empty{color:var(--mut);text-align:center;padding:24px 8px}
-.login{max-width:460px;margin:6vh auto 0}.steps{margin:0 0 6px;padding-left:20px;color:var(--ink)}.steps li{margin:6px 0}.steps a{color:var(--acc2)}.small{font-size:13px;margin-top:10px!important}
+.narrow{max-width:460px;margin:6vh auto 0}
+.steps{margin:4px 0 0;padding-left:22px}.steps li{margin:8px 0}
+.pub{display:grid;gap:12px}.pub>div>b{display:block;font-size:17px}.pub>div>small{color:var(--mut)}.pub.dirty{border-color:var(--acc)}.pub .lnk{justify-self:start;padding:6px 0}
+.small{font-size:13px;color:var(--mut);margin:10px 0 0}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>NYX <span>HQ</span> Admin</h1><a class="lnk" href="/">View site</a><button class="lnk" id="out" type="button" hidden>Disconnect</button></div></header>
+<header><div class="wrap"><h1>NYX <span>HQ</span> Admin</h1><a class="lnk" href="./">Website</a><button class="lnk" id="out" type="button" hidden>Log out</button></div></header>
 
 <main class="wrap">
-  <section id="login" class="card login">
-    <h2>Connect your GitHub</h2>
-    <p>One time only. The admin panel saves players straight to your website on GitHub.</p>
-    <ol class="steps">
-      <li>Open <a id="tokenlink" href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=NYX%20HQ%20admin" target="_blank" rel="noopener">this GitHub page</a> (you're already logged in).</li>
-      <li>Set <b>Expiration</b> to <b>No expiration</b>, scroll down and tap <b>Generate token</b>.</li>
-      <li>Copy the code that starts with <b>ghp_</b>, come back here, paste it below and tap Connect.</li>
-    </ol>
-    <form id="lf"><label for="pw">GitHub key</label><input id="pw" type="password" autocomplete="off" placeholder="ghp_…" required>
-    <div class="row"><button class="btn" type="submit">Connect</button></div></form>
-    <p class="small">Keep this key private. It's saved only on this phone.</p>
+  <p class="card narrow" id="loading">Loading…</p>
+
+  <section id="login" class="card narrow" hidden>
+    <h2>Admin</h2>
+    <form id="lf">
+      <label class="f" for="key">Admin key</label><input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+      <div class="row"><button class="btn" type="submit">Log in</button></div>
+    </form>
   </section>
 
   <section id="app" hidden>
-    <div class="card">
+    <div class="stats"><div><b id="sPlayers">0</b><small>players</small></div><div><b id="sTiers">0</b><small>tiers given</small></div><div><b id="sSkins">0</b><small>skins</small></div></div>
+    <div class="card pub" id="pub">
+      <div><b id="pubT">No changes yet</b><small id="pubS">Make your changes, then put them on the website.</small></div>
+      <button class="btn" id="dl" type="button" disabled>Download rankings.json</button>
+      <ol class="steps" id="howto" hidden><li>Tap <b>Download rankings.json</b>.</li><li>On GitHub, open your website, tap <b>Add file → Upload files</b>, pick <b>rankings.json</b> and tap <b>Commit changes</b>.</li><li>The website updates in about a minute.</li></ol>
+      <button class="lnk" id="reset" type="button">Throw away my changes</button>
+    </div>
+    <div class="tabs" role="tablist"><button type="button" data-t="players" class="on">Players</button><button type="button" data-t="edit">Add player</button><button type="button" data-t="import">Import</button></div>
+
+    <div class="card" data-p="players">
       <h2>Players</h2>
-      <p>Tap a player to change their tiers or skin. Changes show on the website in about a minute.</p>
-      <div class="top"><input id="q" type="search" placeholder="Search gamertag" aria-label="Search gamertag"><button class="btn" id="add" type="button">Add</button></div>
+      <p>Tap a player to change their tiers or skin.</p>
+      <input id="q" type="search" placeholder="Search gamertag" aria-label="Search gamertag">
       <div class="list" id="list"></div>
     </div>
 
-    <div class="card" id="editor" hidden>
+    <div class="card" data-p="edit" hidden>
       <h2 id="etitle">Add player</h2>
-      <label for="gt">Xbox gamertag</label><input id="gt" maxlength="21" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <label for="rg">Region (optional, like NA or EU)</label><input id="rg" maxlength="12">
-      <label>Tiers</label>
-      <div class="kits" id="kits"></div>
-      <label>Skin (their 64x64 .png)</label>
-      <div class="skinrow"><span class="head" id="shead"></span><input id="sk" type="file" accept="image/png"></div>
+      <label class="f" for="gt">Xbox gamertag</label><input id="gt" maxlength="21" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label class="f" for="rg">Region (optional, like NA or EU)</label><input id="rg" maxlength="12">
+      <div id="kits"></div>
+      <label class="f">Skin (their 64x64 .png, optional)</label>
+      <div class="skinrow"><span class="head" id="shead"></span><input id="sk" type="file" accept="image/png"><button class="lnk" id="noskin" type="button" hidden>Remove skin</button></div>
       <div class="row"><button class="btn" id="save" type="button">Save</button><button class="btn alt" id="cancel" type="button">Cancel</button></div>
-      <div class="row"><button class="btn red" id="del" type="button">Remove player</button></div>
+      <div class="row"><button class="btn red" id="del" type="button" hidden>Remove player</button></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-p="import" hidden>
       <h2>Import from the Realm</h2>
       <p>In-game: Tester panel → Website code. Paste it here to add those tiers.</p>
       <textarea id="code" placeholder="Name=sword:HT2,mace:LT1;Name2=…"></textarea>
@@ -101,84 +116,82 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-colo
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const TIERS=["HT1","LT1","HT2","LT2","HT3","LT3","HT4","LT4","HT5","LT5"];
-const KITS={sword:"Sword",axe:"Axe",uhc:"UHC",dia_smp:"Dia SMP",dia_pot:"Dia Pot",neth_smp:"Neth SMP",neth_pot:"Neth Pot",spear_mace:"Spear Mace",mace:"Mace",mace_noelytra:"NE Mace",mace_smp:"Mace SMP",crystal:"Crystal",cart:"Cart",anchor:"Anchor",creeper:"Creeper",mole:"Mole",money_smp:"Money SMP",bliss:"Bliss",infuse:"Infuse"};
-// which repo: <user>.github.io, or <user>.github.io/<repo>/
-const host=location.hostname,seg=location.pathname.split("/").filter(Boolean)[0];
-const OWNER=host.endsWith(".github.io")?host.split(".")[0]:"IWatchUntill";
-const REPO=host.endsWith(".github.io")?(seg&&!seg.endsWith(".html")?seg:host):"iwatchuntill.github.io";
-let TOKEN="",LIST=[],SHA=null,editing=null,skinFile=null;
-try{TOKEN=localStorage.getItem("nyxgh")||""}catch{}
+const GROUPS=[["Duels",{sword:"Sword",axe:"Axe",uhc:"UHC",dia_smp:"Dia SMP",dia_pot:"Dia Pot",neth_smp:"Neth SMP",neth_pot:"Neth Pot",spear_mace:"Spear Mace",mace:"Mace",mace_noelytra:"No Elytra Mace",mace_smp:"Mace SMP",crystal:"Crystal"}],["Extras",{cart:"Cart",anchor:"Anchor",creeper:"Creeper",mole:"Mole"}],["SMPs",{bliss:"Bliss",infuse:"Infuse",money_smp:"Money SMP"}]];
+const KITS=Object.assign({},...GROUPS.map(g=>g[1]));
+const KEYHASH="8c33acb1549413f516241366ab594576c6681e9a08348aacc5fc9617c39f2de1";
+let LIST=[],LIVE="[]",editing=null,skinData=null,dropSkin=false;
 let tt;const toast=(m,k="")=>{const t=$("toast");t.textContent=m;t.className="toast "+k;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const show=id=>{for(const s of["loading","login","app"])$(s).hidden=s!==id;$("out").hidden=id!=="app"};
 const keyOf=gt=>String(gt).trim().toLowerCase().replace(/\s+/g,"_").replace(/[^\w.-]/g,"");
 const validGt=gt=>/^[\p{L}\p{N} _]{1,16}(#\d{1,4})?$/u.test(String(gt||"").trim());
-const b64=str=>{const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
-const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-async function gh(path,opt={}){
- const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`,{...opt,cache:"no-store",headers:{...(opt.headers||{}),authorization:"Bearer "+TOKEN,accept:"application/vnd.github+json"}});
- if(r.status===401){disconnect();throw new Error("GitHub didn't accept that key. Make a new one and paste it again.")}
- if(r.status===403)throw new Error("That key can't change this website. When you make it, tick public_repo.");
- return r}
-async function load(){
- const r=await gh("rankings.json");
- if(r.status===404){LIST=[];SHA=null}
- else if(r.ok){const j=await r.json();SHA=j.sha;try{const d=JSON.parse(unb64(j.content));LIST=Array.isArray(d)?d.filter(p=>p&&typeof p.name==="string"):[]}catch{LIST=[]}}
- else throw new Error("Couldn't reach your website on GitHub ("+r.status+").");
- $("login").hidden=true;$("app").hidden=false;$("out").hidden=false;list()}
-async function saveList(msg){
- const r=await gh("rankings.json",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({message:msg,content:b64(JSON.stringify(LIST,null,1)),...(SHA?{sha:SHA}:{})})});
- if(r.status===409||r.status===422){await load();throw new Error("The list changed somewhere else. It's reloaded now; make your change again.")}
- if(!r.ok)throw new Error("GitHub said "+r.status+". Try again.");
- SHA=(await r.json()).content.sha}
-function disconnect(){TOKEN="";try{localStorage.removeItem("nyxgh")}catch{};$("app").hidden=true;$("login").hidden=false;$("out").hidden=true}
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const clean=d=>Array.isArray(d)?d.filter(p=>p&&typeof p.name==="string"&&validGt(p.name)).map(p=>({name:p.name.trim(),tiers:Object.fromEntries(Object.entries(p.tiers&&typeof p.tiers==="object"?p.tiers:{}).filter(([k,t])=>KITS[k]&&TIERS.includes(t))),...(typeof p.region==="string"&&p.region?{region:p.region.slice(0,12)}:{}),...(typeof p.skin==="string"&&p.skin?{skin:p.skin}:{})})):[];
+const json=()=>JSON.stringify(LIST,null,1);
+function saveDraft(){try{localStorage.setItem("nyxdraft",JSON.stringify({base:LIVE,list:LIST}))}catch{}pubState()}
+function pubState(){const dirty=json()!==LIVE;$("pub").classList.toggle("dirty",dirty);$("dl").disabled=!dirty;$("howto").hidden=!dirty;$("reset").hidden=!dirty;
+ $("pubT").textContent=dirty?"Changes not on the website yet":"Website is up to date";$("pubS").textContent=dirty?"Do these 3 steps to put them live:":"Make your changes, then put them on the website."}
+async function loadList(){
+ let live=[];try{const r=await fetch("rankings.json?t="+Date.now(),{cache:"no-store"});if(r.ok)live=clean(await r.json())}catch{}
+ LIVE=JSON.stringify(live,null,1);LIST=live;
+ try{const d=JSON.parse(localStorage.getItem("nyxdraft")||"null");if(d&&Array.isArray(d.list)){const dl=clean(d.list);if(JSON.stringify(dl,null,1)===LIVE)localStorage.removeItem("nyxdraft");else LIST=dl}}catch{}
+ show("app");tab("players");list();pubState()}
+async function saveList(){saveDraft()}
+function logout(){try{sessionStorage.removeItem("nyxin")}catch{};show("login")}
+// ---- screens
+function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==t);if(t==="edit"&&!editing)edit(null,true)}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){if(b.dataset.t==="edit")editing=null;tab(b.dataset.t)}});
 const head=(src,big)=>src?`<i style="background-image:url('${esc(src)}');background-position:-${big?56:40}px -${big?56:40}px"></i><i style="background-image:url('${esc(src)}');background-position:-${big?280:200}px -${big?56:40}px"></i>`:"";
-const skinSrc=p=>typeof p.skin==="string"&&/^img\/skins\/[\w.-]+\.png(\?v=\d+)?$/.test(p.skin)?p.skin:"";
+const skinSrc=p=>typeof p.skin==="string"&&/^(img\/skins\/[\w.-]+\.png(\?v=\d+)?|data:image\/png;base64,[A-Za-z0-9+\/=]+)$/.test(p.skin)?p.skin:"";
 function list(){
+ $("sPlayers").textContent=LIST.length;$("sTiers").textContent=LIST.reduce((a,p)=>a+Object.keys(p.tiers||{}).length,0);$("sSkins").textContent=LIST.filter(p=>skinSrc(p)).length;
  const q=$("q").value.trim().toLowerCase(),ps=LIST.filter(p=>!q||p.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
- $("list").innerHTML=ps.length?ps.map(p=>{const n=Object.keys(p.tiers||{}).length;return `<button class="pl" type="button" data-k="${esc(keyOf(p.name))}"><span class="head">${head(skinSrc(p))}</span><span class="gr"><b>${esc(p.name)}</b><small>${n} tier${n===1?"":"s"}${p.region?" · "+esc(p.region):""}</small></span></button>`}).join(""):`<div class="empty">${q?"No player called “"+esc(q)+"”":"No players yet. Tap Add."}</div>`}
+ $("list").innerHTML=ps.length?ps.map(p=>{const ts=Object.entries(p.tiers||{}).map(([k,t])=>`${KITS[k]||k} ${t}`).join(" · ");return `<button class="pl" type="button" data-k="${esc(keyOf(p.name))}"><span class="head">${head(skinSrc(p))}</span><span class="gr"><b>${esc(p.name)}</b><small>${esc(ts||"No tiers yet")}${p.region?" · "+esc(p.region):""}</small></span><span class="arr">›</span></button>`}).join(""):`<div class="empty">${q?"No player called “"+esc(q)+"”":"No players yet. Tap Add player."}</div>`}
 $("list").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)edit(LIST.find(p=>keyOf(p.name)===b.dataset.k))});
 $("q").addEventListener("input",list);
-function edit(p){
- editing=p||null;skinFile=null;$("sk").value="";
+function edit(p,stay){
+ editing=p||null;skinData=null;dropSkin=false;$("sk").value="";$("noskin").hidden=!(p&&skinSrc(p));
  $("etitle").textContent=p?"Edit "+p.name:"Add player";$("gt").value=p?.name||"";$("rg").value=p?.region||"";$("del").hidden=!p;
  $("shead").innerHTML=head(p?skinSrc(p):"",true);
- $("kits").innerHTML=Object.entries(KITS).map(([k,n])=>{const t=p?.tiers?.[k]||"";return `<label class="${t?"on":""}">${esc(n)}<select data-kit="${esc(k)}"><option value="">No tier</option>${TIERS.map(x=>`<option${x===t?" selected":""}>${x}</option>`).join("")}</select></label>`}).join("");
- $("editor").hidden=false;$("editor").scrollIntoView({behavior:"smooth",block:"start"})}
+ $("kits").innerHTML=GROUPS.map(([g,ks])=>`<div class="grp">${g}</div><div class="kits">${Object.entries(ks).map(([k,n])=>{const t=p?.tiers?.[k]||"";return `<label class="${t?"on":""}">${esc(n)}<select data-kit="${esc(k)}"><option value="">No tier</option>${TIERS.map(x=>`<option${x===t?" selected":""}>${x}</option>`).join("")}</select></label>`}).join("")}</div>`).join("");
+ if(!stay){tab("edit");scrollTo({top:0,behavior:"smooth"})}}
 $("kits").addEventListener("change",e=>{const s=e.target.closest("select");if(s)s.parentElement.classList.toggle("on",!!s.value)});
-$("add").addEventListener("click",()=>edit(null));
-$("cancel").addEventListener("click",()=>{$("editor").hidden=true;editing=null});
-$("sk").addEventListener("change",()=>{skinFile=$("sk").files[0]||null;if(skinFile){$("shead").innerHTML=head(URL.createObjectURL(skinFile),true)}});
+$("cancel").addEventListener("click",()=>{editing=null;tab("players")});
+$("sk").addEventListener("change",()=>busy($("save"),async()=>{const f=$("sk").files[0];skinData=null;if(!f)return;
+ if(!/png$/i.test(f.type||f.name))throw new Error("The skin has to be a .png file.");if(f.size>60000)throw new Error("That file is too big for a skin.");
+ const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsDataURL(f)});
+ await new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const ok=(im.naturalWidth===64&&im.naturalHeight===64)||(im.naturalWidth===128&&im.naturalHeight===128);ok?res():rej(new Error("Skins must be a 64x64 (or 128x128) skin file."))};im.onerror=()=>rej(new Error("That file isn't a picture."));im.src=url});
+ skinData=url.replace(/^data:[^,]*,/,"data:image/png;base64,");dropSkin=false;$("shead").innerHTML=head(skinData,true)}));
+$("noskin").addEventListener("click",()=>{dropSkin=true;skinData=null;$("sk").value="";$("shead").innerHTML="";$("noskin").hidden=true});
 async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){toast(e.message,"bad")}finally{btn.disabled=false}}
-function checkSkin(f){return new Promise((res,rej)=>{if(!f||!/png$/i.test(f.type||f.name))return rej(new Error("The skin has to be a .png file."));if(f.size>200000)return rej(new Error("That file is too big for a skin."));
- const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const ok=(im.naturalWidth===64&&im.naturalHeight===64)||(im.naturalWidth===128&&im.naturalHeight===128);URL.revokeObjectURL(u);ok?res():rej(new Error("Skins must be a 64x64 (or 128x128) skin file."))};im.onerror=()=>rej(new Error("That file isn't a picture."));im.src=u})}
-const fileB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
 $("save").addEventListener("click",()=>busy($("save"),async()=>{
  const gt=$("gt").value.trim();if(!validGt(gt))throw new Error("Type their Xbox gamertag.");
- const k=keyOf(gt);
- if(LIST.some(p=>keyOf(p.name)===k&&p!==editing))throw new Error(gt+" is already on the list.");
- if(skinFile)await checkSkin(skinFile);
+ const k=keyOf(gt);if(LIST.some(p=>keyOf(p.name)===k&&p!==editing))throw new Error(gt+" is already on the list.");
  const tiers={};document.querySelectorAll("#kits select").forEach(s=>{if(s.value)tiers[s.dataset.kit]=s.value});
- const rec=editing||{};const oldSkin=editing?skinSrc(editing):"";
+ const rec=editing||{};
  Object.assign(rec,{name:gt,tiers});const rg=$("rg").value.trim().slice(0,12);if(rg)rec.region=rg;else delete rec.region;
- if(skinFile){const path=`img/skins/${k}.png`;const ex=await gh(path);const sha=ex.ok?(await ex.json()).sha:null;
-  const r=await gh(path,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({message:"Skin for "+gt,content:await fileB64(skinFile),...(sha?{sha}:{})})});
-  if(!r.ok)throw new Error("Couldn't save the skin ("+r.status+").");rec.skin=`${path}?v=${Date.now()}`}
- else if(oldSkin&&editing&&keyOf(editing.name)!==k)rec.skin=oldSkin;
+ if(skinData)rec.skin=skinData;else if(dropSkin)delete rec.skin;
  if(!editing)LIST.push(rec);
- await saveList((editing?"Update ":"Add ")+gt);
- toast(`Saved ${gt}. It shows on the website in about a minute.`,"ok");$("editor").hidden=true;editing=null;list()}));
+ saveList();
+ toast(`Saved ${gt}. Download and upload when you're done.`,"ok");editing=null;tab("players");list()}));
 $("del").addEventListener("click",()=>busy($("del"),async()=>{
  if(!editing||!confirm("Remove "+editing.name+" and all their tiers?"))return;
- const name=editing.name;LIST=LIST.filter(p=>p!==editing);await saveList("Remove "+name);
- toast("Removed "+name+".","ok");$("editor").hidden=true;editing=null;list()}));
+ const name=editing.name;LIST=LIST.filter(p=>p!==editing);saveList();
+ toast("Removed "+name+".","ok");editing=null;tab("players");list()}));
 function parseCode(code){const out=[],bad=[];for(const part of String(code||"").split(";").map(s=>s.trim()).filter(Boolean)){const i=part.lastIndexOf("=");const name=part.slice(0,i).trim();if(i<1||!validGt(name)){bad.push(part.slice(0,30));continue}const tiers={};for(const kt of part.slice(i+1).split(",").map(s=>s.trim()).filter(Boolean)){const[k,t]=kt.split(":").map(s=>s.trim());if(KITS[k]&&TIERS.includes(String(t).toUpperCase()))tiers[k]=String(t).toUpperCase();else if(k!=="xbow")bad.push(name+": "+kt)}if(Object.keys(tiers).length)out.push({name,tiers})}return{players:out,bad}}
 $("imp").addEventListener("click",()=>busy($("imp"),async()=>{
  const{players,bad}=parseCode($("code").value);if(!players.length)throw new Error("That code has no players in it. Copy it from the Tester panel > Website code.");
  for(const p of players){let rec=LIST.find(x=>keyOf(x.name)===keyOf(p.name));if(!rec){rec={name:p.name,tiers:{}};LIST.push(rec)}rec.tiers={...(rec.tiers||{}),...p.tiers}}
- await saveList("Import "+players.length+" players from the Realm");
- $("code").value="";toast(`Imported ${players.length} players.${bad.length?" Skipped: "+bad.slice(0,5).join(", "):""}`,"ok");list()}));
-$("lf").addEventListener("submit",e=>{e.preventDefault();TOKEN=$("pw").value.trim();busy($("lf").querySelector("button"),async()=>{await load();try{localStorage.setItem("nyxgh",TOKEN)}catch{};$("pw").value=""})});
-$("out").addEventListener("click",disconnect);
-if(TOKEN)load().catch(e=>{toast(e.message,"bad")});
+ saveList();
+ $("code").value="";toast(`Imported ${players.length} players.${bad.length?" Skipped: "+bad.slice(0,5).join(", "):""}`,"ok");tab("players");list()}));
+// ---- login and setup
+$("lf").addEventListener("submit",e=>{e.preventDefault();busy($("lf").querySelector("button"),async()=>{
+ if(await sha($("key").value.trim())!==KEYHASH)throw new Error("Wrong admin key.");
+ $("key").value="";try{sessionStorage.setItem("nyxin","1")}catch{};await loadList()})});
+$("out").addEventListener("click",logout);
+$("dl").addEventListener("click",()=>{const b=new Blob([json()],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="rankings.json";document.body.appendChild(a);a.click();a.remove();toast("Downloaded. Now upload it on GitHub.","ok")});
+$("reset").addEventListener("click",()=>{if(!confirm("Throw away the changes that aren't on the website?"))return;try{localStorage.removeItem("nyxdraft")}catch{};loadList()});
+async function start(){let ok=false;try{ok=sessionStorage.getItem("nyxin")==="1"}catch{}if(ok)await loadList();else show("login")}
+start();
 }
 </script>
 </body>
